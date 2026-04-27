@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для тебя ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* центр */
+.screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    opacity: 0;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+/* картинки */
+img {
+    width: 300px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+    100% {transform: translateY(0);}
+}
+
+/* кнопка */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #8ecae6;
+    cursor: pointer;
+}
+
+/* текст */
+h1 {
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 22px;
+}
+
+/* сердечки */
+.heart {
+    position: absolute;
+    color: #8ecae6;
+    font-size: 20px;
+    animation: up 5s linear infinite;
+}
+
+@keyframes up {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 музыка -->
+<audio id="music" loop preload="auto">
+    <source src="Музика.mp3" type="audio/mpeg">
+</audio>
+
+<!-- экран 1 -->
+<div id="s1" class="screen">
+    <img src="Рука.png">
+    <h1>Я тебя приветствую, моя принцесса</h1>
+</div>
+
+<!-- экран 2 -->
+<div id="s2" class="screen" style="display:none;">
+    <img src="Подарок.png">
+    <h1>Не бойся, нажми</h1>
+    <button onclick="next2()">Нажать</button>
+</div>
+
+<!-- экран 3 -->
+<div id="s3" class="screen" style="display:none;">
+    <img src="Поцелуй.png">
+    <h1>
+        С днём рождения, моя крошка, желаю тебе всего самого наилучшего,
+        если тебе станет грустно, ты всегда можешь поговорить со мной, я весь твой.
+    </h1>
+
+    <!-- кнопка возврата -->
+    <button onclick="restart()">🔄 Сначала</button>
+</div>
+
+<script>
+
+function startSequence() {
+    let s1 = document.getElementById("s1");
+    let music = document.getElementById("music");
+
+    s1.style.display = "block";
+    s1.classList.add("show");
+
+    music.volume = 0.5;
+    music.play().catch(() => {
+        document.body.addEventListener("click", () => {
+            music.play();
+        }, { once: true });
+    });
+
+    setTimeout(() => {
+        s1.classList.remove("show");
+
+        setTimeout(() => {
+            s1.style.display = "none";
+
+            let s2 = document.getElementById("s2");
+            s2.style.display = "block";
+            setTimeout(() => s2.classList.add("show"), 50);
+        }, 1000);
+
+    }, 3000);
+}
+
+// запуск при загрузке
+window.onload = startSequence;
+
+// переход к финалу
+function next2() {
+    let s2 = document.getElementById("s2");
+    s2.classList.remove("show");
+
+    setTimeout(() => {
+        s2.style.display = "none";
+
+        let s3 = document.getElementById("s3");
+        s3.style.display = "block";
+        setTimeout(() => s3.classList.add("show"), 50);
+    }, 1000);
+}
+
+// 🔄 перезапуск
+function restart() {
+    let s1 = document.getElementById("s1");
+    let s2 = document.getElementById("s2");
+    let s3 = document.getElementById("s3");
+
+    // скрываем всё
+    s1.style.display = "none";
+    s2.style.display = "none";
+    s3.style.display = "none";
+
+    s1.classList.remove("show");
+    s2.classList.remove("show");
+    s3.classList.remove("show");
+
+    // запускаем заново
+    setTimeout(() => {
+        startSequence();
+    }, 200);
+}
+
+// сердечки
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💙";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 5000);
+}, 400);
+
+</script>
+
+</body>
+</html>
